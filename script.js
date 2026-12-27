@@ -1080,7 +1080,7 @@ function imprimirCupom(venda) {
   const janela = window.open("", "_blank", "width=380,height=600");
   if (!janela) { alert("O navegador bloqueou a janela do cupom. Libere pop-ups pra este site."); return; }
   janela.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
-    <title>Cupom Farma Vida Igarassu</title>
+    <title>Cupom Gestão Tech — Demonstração</title>
     <style>body{font-family:monospace;width:72mm;margin:0 auto;padding:8px;color:#000}
     h1{font-size:16px;text-align:center;margin:4px 0} .centro{text-align:center}
     table{width:100%;border-collapse:collapse;font-size:13px}

@@ -39,7 +39,7 @@ input {
 }
 input:focus {
   outline: none;
-  border-color: #ffd400;
+  border-color: #00dcff;
   box-shadow: 0 0 0 3px rgba(255, 212, 0, 0.35);
 }
 label {
@@ -47,7 +47,7 @@ label {
   font-size: 0.92rem;
 }
 .mensagem {
-  color: #d90429;
+  color: #008cff;
   font-weight: bold;
   min-height: 1.2em;
 }
@@ -138,8 +138,8 @@ body:has(#tela-login:not([hidden])) {
 
 /* ============ TOPO ============ */
 .topo {
-  background: #0b1e5b;
-  border-bottom: 5px solid #ffd400;
+  background: #04122e;
+  border-bottom: 5px solid #00dcff;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -165,7 +165,7 @@ body:has(#tela-login:not([hidden])) {
   letter-spacing: 1px;
 }
 .logo-texto span {
-  color: #ffd400;
+  color: #00dcff;
 }
 .usuario {
   display: flex;
@@ -174,7 +174,7 @@ body:has(#tela-login:not([hidden])) {
   font-weight: bold;
 }
 #btn-sair {
-  background: #d90429;
+  background: #008cff;
   color: #ffffff;
   border: none;
   border-radius: 999px;
@@ -198,7 +198,7 @@ body:has(#tela-login:not([hidden])) {
   padding: 14px 18px;
   font-size: 1rem;
   font-weight: bold;
-  color: #0b1e5b;
+  color: #04122e;
 }
 .menu button:hover {
   transform: none;
@@ -210,11 +210,11 @@ body:has(#tela-login:not([hidden])) {
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 .menu button:hover .rotulo {
-  border-color: #d90429;
-  color: #d90429;
+  border-color: #008cff;
+  color: #008cff;
 }
 .menu button.ativo {
-  background: #d90429;
+  background: #008cff;
   color: #ffffff;
   border-radius: 0 0 16px 16px;
   box-shadow: 0 8px 18px rgba(217, 4, 41, 0.35);
@@ -243,7 +243,7 @@ body:has(#tela-login:not([hidden])) {
 }
 .cartao h2 {
   margin-top: 0;
-  color: #0b1e5b;
+  color: #04122e;
 }
 .grade-caixa {
   display: grid;
@@ -258,8 +258,8 @@ body:has(#tela-login:not([hidden])) {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #ffd400;
-  color: #0b1e5b;
+  background: #00dcff;
+  color: #04122e;
   font-size: 1rem;
   font-weight: 900;
   margin-right: 8px;
@@ -270,7 +270,7 @@ body:has(#tela-login:not([hidden])) {
   padding: 13px 14px;
 }
 .titulo-pagamento {
-  color: #0b1e5b;
+  color: #04122e;
   margin: 20px 0 10px;
 }
 
@@ -295,13 +295,13 @@ body:has(#tela-login:not([hidden])) {
   font-size: 1rem;
 }
 .resultado:hover {
-  border-color: #123a9e;
+  border-color: #008cff;
   box-shadow: 0 4px 14px rgba(18, 58, 158, 0.15);
 }
 .resultado .nome {
   display: block;
   font-weight: bold;
-  color: #0b1e5b;
+  color: #04122e;
 }
 .resultado small {
   display: block;
@@ -329,7 +329,7 @@ body:has(#tela-login:not([hidden])) {
 .item-carrinho .nome {
   display: block;
   font-weight: bold;
-  color: #0b1e5b;
+  color: #04122e;
 }
 .item-carrinho small {
   color: #6b7280;
@@ -344,7 +344,7 @@ body:has(#tela-login:not([hidden])) {
   height: 34px;
   border-radius: 50%;
   border: none;
-  background: #123a9e;
+  background: #008cff;
   color: #ffffff;
   font-size: 1.15rem;
   font-weight: bold;
@@ -354,8 +354,8 @@ body:has(#tela-login:not([hidden])) {
 /* ============ PAGAMENTO / TOTAL ============ */
 .pagamentos {
   display: flex;
-  background: #123a9e;
-  border: 3px solid #ffd400;
+  background: #008cff;
+  border: 3px solid #00dcff;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -363,7 +363,7 @@ body:has(#tela-login:not([hidden])) {
   flex: 1;
   background: transparent;
   border: none;
-  border-right: 2px solid #ffd400;
+  border-right: 2px solid #00dcff;
   color: #ffffff;
   padding: 13px 6px;
   font-size: 1rem;
@@ -376,8 +376,8 @@ body:has(#tela-login:not([hidden])) {
   transform: none;
 }
 .pagamentos button.selecionado {
-  background: #ffd400;
-  color: #0b1e5b;
+  background: #00dcff;
+  color: #04122e;
 }
 .total-venda {
   display: flex;
@@ -385,7 +385,7 @@ body:has(#tela-login:not([hidden])) {
   justify-content: space-between;
   margin: 20px 0 14px;
   font-size: 1.15rem;
-  color: #0b1e5b;
+  color: #04122e;
 }
 .total-venda strong {
   font-size: 1.7rem;
@@ -426,7 +426,7 @@ body:has(#tela-login:not([hidden])) {
 }
 .pedido-pendente h3 {
   margin: 0 0 6px;
-  color: #0b1e5b;
+  color: #04122e;
 }
 .pedido-pendente small {
   display: block;
@@ -435,7 +435,7 @@ body:has(#tela-login:not([hidden])) {
 }
 .pedido-pendente .total {
   font-weight: bold;
-  color: #0b1e5b;
+  color: #04122e;
 }
 .pedido-pendente .acoes {
   display: flex;
@@ -453,8 +453,8 @@ body:has(#tela-login:not([hidden])) {
 }
 .btn-cancelar-pedido {
   background: #ffffff;
-  color: #d90429;
-  border: 2px solid #d90429;
+  color: #008cff;
+  border: 2px solid #008cff;
   border-radius: 999px;
   padding: 9px 16px;
   font-weight: bold;
@@ -478,7 +478,7 @@ body:has(#tela-login:not([hidden])) {
   padding: 13px;
   border: none;
   border-radius: 12px;
-  background: #123a9e;
+  background: #008cff;
   color: #ffffff;
   font-size: 1rem;
   font-weight: bold;
@@ -491,7 +491,7 @@ body:has(#tela-login:not([hidden])) {
   padding: 12px;
   border: none;
   border-radius: 12px;
-  background: #123a9e;
+  background: #008cff;
   color: #ffffff;
   font-weight: bold;
 }
@@ -506,7 +506,7 @@ body:has(#tela-login:not([hidden])) {
 }
 .btn-estoque-baixo.ativo {
   background: #f2c94c;
-  color: #0b1e5b;
+  color: #04122e;
 }
 .resumo-selecao {
   display: flex;
@@ -514,15 +514,15 @@ body:has(#tela-login:not([hidden])) {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  background: #123a9e;
+  background: #008cff;
   color: #ffffff;
   border-radius: 12px;
   padding: 13px 16px;
   margin-bottom: 14px;
 }
 .resumo-selecao button {
-  background: #ffd400;
-  color: #0b1e5b;
+  background: #00dcff;
+  color: #04122e;
   border: none;
   border-radius: 999px;
   padding: 8px 15px;
@@ -538,9 +538,9 @@ table {
 }
 th {
   text-align: left;
-  color: #0b1e5b;
+  color: #04122e;
   padding: 10px 8px;
-  border-bottom: 3px solid #ffd400;
+  border-bottom: 3px solid #00dcff;
 }
 td {
   padding: 10px 8px;
@@ -558,7 +558,7 @@ tr.selecionada {
   background: #eef4ff;
 }
 .estoque-baixo {
-  color: #d90429;
+  color: #008cff;
   font-weight: 900;
 }
 .btn-entrada {
@@ -573,8 +573,8 @@ tr.selecionada {
 }
 .btn-inativar {
   background: #ffffff;
-  color: #d90429;
-  border: 1px solid #d90429;
+  color: #008cff;
+  border: 1px solid #008cff;
   border-radius: 999px;
   padding: 7px 12px;
   font-weight: bold;
@@ -590,16 +590,16 @@ tr.selecionada {
 }
 .periodos button {
   background: #ffffff;
-  color: #0b1e5b;
+  color: #04122e;
   border: 2px solid #c9d2e3;
   border-radius: 999px;
   padding: 10px 18px;
   font-weight: bold;
 }
 .periodos button.selecionado {
-  background: #0b1e5b;
-  border-color: #0b1e5b;
-  color: #ffd400;
+  background: #04122e;
+  border-color: #04122e;
+  color: #00dcff;
 }
 .resumo {
   display: grid;
@@ -622,7 +622,7 @@ tr.selecionada {
 }
 .resumo-cartao strong {
   font-size: 1.55rem;
-  color: #0b1e5b;
+  color: #04122e;
 }
 .resumo-cartao small {
   display: block;
@@ -633,17 +633,17 @@ tr.selecionada {
   border-top-color: #15803d;
 }
 .resumo-cartao.saiu {
-  border-top-color: #d90429;
+  border-top-color: #008cff;
 }
 .resumo-cartao.sobrou {
-  border-top-color: #123a9e;
+  border-top-color: #008cff;
 }
 .btn-despesa {
   width: 100%;
   padding: 13px;
   border: none;
   border-radius: 12px;
-  background: #d90429;
+  background: #008cff;
   color: #ffffff;
   font-size: 1rem;
   font-weight: bold;
@@ -659,7 +659,7 @@ tr.selecionada {
 .movimento .titulo {
   display: block;
   font-weight: bold;
-  color: #0b1e5b;
+  color: #04122e;
 }
 .movimento small {
   color: #6b7280;
@@ -670,7 +670,7 @@ tr.selecionada {
   white-space: nowrap;
 }
 .valor-saida {
-  color: #d90429;
+  color: #008cff;
   font-weight: 900;
   white-space: nowrap;
 }
@@ -684,10 +684,10 @@ tr.selecionada {
   color: #15803d;
 }
 .cor-saiu {
-  color: #d90429;
+  color: #008cff;
 }
 .cor-lucro {
-  color: #123a9e;
+  color: #008cff;
 }
 .grafico-caixa {
   position: relative;
@@ -752,8 +752,8 @@ body.perfil-caixa .coluna-custo {
   display: none;
 }
 #btn-trocar-caixa {
-  background: #ffd400;
-  color: #0b1e5b;
+  background: #00dcff;
+  color: #04122e;
   border: none;
   border-radius: 999px;
   padding: 9px 16px;
@@ -779,7 +779,7 @@ body.perfil-caixa .coluna-custo {
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
 }
 .modal-caixa-conteudo h2 {
-  color: #0b1e5b;
+  color: #04122e;
   margin: 0 0 8px;
 }
 .modal-caixa-conteudo p {
@@ -793,22 +793,22 @@ body.perfil-caixa .coluna-custo {
   padding: 18px;
   border: none;
   border-radius: 14px;
-  background: #0b1e5b;
+  background: #04122e;
   color: #ffffff;
   font-size: 1.15rem;
   font-weight: bold;
 }
 .btn-operador:hover {
-  background: #123a9e;
+  background: #008cff;
 }
 
-.caixa-troco{margin:14px 0;padding:14px;background:#fffbe6;border:2px dashed #ffd400;border-radius:14px}
+.caixa-troco{margin:14px 0;padding:14px;background:#fffbe6;border:2px dashed #00dcff;border-radius:14px}
 .linha-troco{display:flex;justify-content:space-between;align-items:center;font-size:1.25rem;margin-top:10px}
 .linha-troco strong{color:#15803d;font-size:1.6rem}
-.linha-troco.falta strong{color:#d90429}
+.linha-troco.falta strong{color:#008cff}
 .item-historico{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #e5e7eb;flex-wrap:wrap}
 .item-historico small{display:block;color:#6b7280}
-.btn-cupom{background:#123a9e;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+.btn-cupom{background:#008cff;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
 .btn-secundario{width:100%;margin-top:10px;padding:14px;border-radius:14px;border:2px solid #d1d5db;background:#fff;font-weight:700;cursor:pointer}
 .grade-resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
 .grade-resumo>div{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:14px;text-align:center}
