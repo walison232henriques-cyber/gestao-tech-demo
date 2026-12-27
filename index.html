@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão Tech — Farma Vida Igarassu</title>
+  <link rel="icon" type="image/jpeg" href="imagens/gestao-tech.jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="login-box" id="tela-login">
+    <img src="imagens/gestao-tech.jpeg" alt="Gestão Tech" class="logo-login-gestao">
+    <h1 class="titulo-gestao">GESTÃO TECH</h1>
+    <p class="subtitulo-gestao">Gestão inteligente para o seu negócio</p>
+    <form id="form-login">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" required autocomplete="email">
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" required autocomplete="current-password">
+      <button type="submit" id="btn-entrar">Entrar</button>
+      <p id="mensagem" class="mensagem"></p>
+    </form>
+    <div class="login-afl">
+      <img src="imagens/grupo-afl.jpeg" alt="Grupo AFL">
+      <p>Um produto do <strong>Grupo AFL</strong></p>
+    </div>
+  </main>
+
+  <div id="modal-caixa" class="modal-caixa" hidden>
+    <div class="modal-caixa-conteudo">
+      <h2>Quem está no caixa?</h2>
+      <p>Escolha pra registrar as vendas no nome certo.</p>
+      <button type="button" class="btn-operador" data-operador="Vanessa" data-numero="1">🛒 Caixa 1 — Vanessa</button>
+      <button type="button" class="btn-operador" data-operador="Lourdes" data-numero="2">🛒 Caixa 2 — Lourdes</button>
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <header class="topo">
+      <div class="logo">
+        <img src="imagens/gestao-tech.jpeg" alt="Logo Gestão Tech" class="logo-topo">
+        <span class="logo-texto">GESTÃO <span>TECH — DEMONSTRAÇÃO</span></span>
+      </div>
+      <div class="usuario">
+        <span id="nome-usuario"></span>
+        <button id="btn-trocar-caixa" type="button" hidden>Trocar caixa</button>
+        <button id="btn-sair" type="button">Sair</button>
+      </div>
+    </header>
+    <nav class="menu">
+      <button type="button" data-tela="caixa"><span class="rotulo">🛒 Caixa</span></button>
+      <button type="button" data-tela="delivery"><span class="rotulo">🚚 Delivery</span></button>
+      <button type="button" data-tela="produtos"><span class="rotulo">📦 Produtos</span></button>
+      <button type="button" data-tela="fechamento"><span class="rotulo">🧾 Fechamento</span></button>
+      <button type="button" data-tela="fluxo"><span class="rotulo">💰 Fluxo de caixa</span></button>
+      <button type="button" data-tela="relatorios"><span class="rotulo">📊 Relatórios</span></button>
+    </nav>
+    <main class="conteudo">
+      <section id="tela-caixa">
+        <div class="grade-caixa">
+          <section class="cartao">
+            <h2><span class="numero">1</span> Busque o produto</h2>
+            <input id="busca-caixa" class="busca" placeholder="🔎 Nome, marca ou código de barras...">
+            <div id="resultados-caixa" class="resultados"></div>
+          </section>
+          <section class="cartao">
+            <h2><span class="numero">2</span> Venda atual</h2>
+            <div id="carrinho"></div>
+            <p id="carrinho-vazio" class="vazio">Nenhum produto ainda.<br>Busque e clique num produto pra adicionar.</p>
+            <label for="desconto">Desconto (R$)</label>
+            <input id="desconto" type="number" step="0.01" min="0" value="0">
+            <h3 class="titulo-pagamento"><span class="numero">3</span> Como o cliente pagou?</h3>
+            <div class="pagamentos">
+              <button type="button" data-pagamento="dinheiro" class="selecionado">💵 Dinheiro</button>
+              <button type="button" data-pagamento="pix">📱 Pix</button>
+              <button type="button" data-pagamento="cartao">💳 Cartão</button>
+            </div>
+            <div class="pagamentos sub-pagamentos" id="sub-cartao" hidden>
+              <button type="button" data-sub-pagamento="credito">Crédito</button>
+              <button type="button" data-sub-pagamento="debito">Débito</button>
+            </div>
+            <div class="total-venda"><span>Total</span><strong id="total-venda">R$ 0,00</strong></div>
+            <div id="caixa-troco" class="caixa-troco">
+              <label for="valor-recebido">💵 Valor recebido (R$)</label>
+              <input id="valor-recebido" type="number" step="0.01" min="0" placeholder="Ex.: 50">
+              <div class="linha-troco"><span>Troco</span><strong id="troco">R$ 0,00</strong></div>
+              <p id="msg-troco" class="mensagem"></p>
+            </div>
+            <button id="btn-finalizar" class="btn-finalizar" type="button">✅ Finalizar venda</button>
+            <p id="msg-venda" class="mensagem"></p>
+          </section>
+        </div>
+        <section class="cartao" style="margin-top:20px">
+          <h2>🧾 Histórico de vendas</h2>
+          <div id="historico-vendas"></div>
+          <p id="sem-historico" class="vazio">Nenhuma venda registrada ainda.</p>
+        </section>
+      </section>
+
+      <section id="tela-delivery" hidden>
+        <section class="cartao">
+          <h2>⏳ Pedidos pendentes de entrega</h2>
+          <div id="lista-pendentes"></div>
+          <p id="sem-pendentes" class="vazio">Nenhum pedido pendente. 🎉</p>
+        </section>
+
+        <div class="grade-caixa" style="margin-top:20px">
+          <section class="cartao">
+            <h2><span class="numero">1</span> Cliente</h2>
+            <input id="busca-cliente" class="busca" placeholder="🔎 Buscar cliente pelo nome ou telefone...">
+            <div id="resultados-clientes" class="resultados"></div>
+            <div id="cliente-selecionado" class="cliente-selecionado" hidden></div>
+            <h3 class="titulo-pagamento">Cliente novo? Cadastra aqui:</h3>
+            <form id="form-cliente">
+              <label for="c-nome">Nome *</label>
+              <input id="c-nome" required placeholder="Ex.: Maria Silva">
+              <label for="c-telefone">Telefone / WhatsApp</label>
+              <input id="c-telefone" placeholder="Ex.: (81) 99999-9999">
+              <label for="c-endereco">Endereço de entrega</label>
+              <input id="c-endereco" placeholder="Ex.: Rua das Flores, 123">
+              <label for="c-bairro">Bairro</label>
+              <input id="c-bairro" placeholder="Ex.: Centro">
+              <label for="c-referencia">Ponto de referência</label>
+              <input id="c-referencia" placeholder="Ex.: Perto da praça">
+              <button type="submit">Cadastrar cliente</button>
+              <p id="msg-cliente" class="mensagem"></p>
+            </form>
+          </section>
+
+          <section class="cartao">
+            <h2><span class="numero">2</span> Pedido do delivery</h2>
+            <input id="busca-delivery" class="busca" placeholder="🔎 Nome, marca ou código de barras...">
+            <div id="resultados-delivery" class="resultados"></div>
+            <div id="carrinho-delivery"></div>
+            <p id="carrinho-delivery-vazio" class="vazio">Nenhum produto no pedido ainda.</p>
+            <label for="taxa-entrega">Taxa de entrega (R$)</label>
+            <input id="taxa-entrega" type="number" step="0.01" min="0" value="0">
+            <h3 class="titulo-pagamento"><span class="numero">3</span> Como vai pagar na entrega?</h3>
+            <div class="pagamentos" id="pagamentos-delivery">
+              <button type="button" data-pagamento-delivery="dinheiro" class="selecionado">💵 Dinheiro</button>
+              <button type="button" data-pagamento-delivery="pix">📱 Pix</button>
+              <button type="button" data-pagamento-delivery="cartao">💳 Cartão</button>
+            </div>
+            <div class="pagamentos sub-pagamentos" id="sub-cartao-delivery" hidden>
+              <button type="button" data-sub-pagamento-delivery="credito">Crédito</button>
+              <button type="button" data-sub-pagamento-delivery="debito">Débito</button>
+            </div>
+            <div class="total-venda"><span>Total do pedido</span><strong id="total-delivery">R$ 0,00</strong></div>
+            <button id="btn-criar-pedido" class="btn-finalizar" type="button">🚚 Criar pedido pendente</button>
+            <p id="msg-delivery" class="mensagem"></p>
+          </section>
+        </div>
+      </section>
+
+      <section id="tela-produtos" hidden>
+        <section class="cartao somente-financeiro">
+          <h2>📥 Importar arquivo</h2>
+          <p class="vazio" style="text-align:left;padding:6px 0 14px">
+            Aceita a planilha do Bling (CSV), planilha de compra (Excel) e o
+            XML da nota fiscal. Produto novo é cadastrado; produto que já
+            existe recebe entrada da quantidade que veio. O sistema mostra
+            uma prévia e só importa depois que você confirmar.
+          </p>
+          <input id="arquivo-importacao" type="file" accept=".csv,.xls,.xlsx,.xml">
+          <div id="previa-importacao" hidden>
+            <p id="resumo-importacao" class="resumo-importacao"></p>
+            <button id="btn-confirmar-importacao" class="btn-finalizar" type="button">✅ Confirmar importação</button>
+          </div>
+          <p id="msg-importacao" class="mensagem"></p>
+        </section>
+
+        <section class="cartao somente-financeiro" style="margin-top:20px">
+          <h2>Novo produto</h2>
+          <form id="form-produto" class="grade-form">
+            <div><label for="p-nome">Nome do produto *</label>
+              <input id="p-nome" required placeholder="Ex.: Dipirona 500mg 20 comprimidos"></div>
+            <div><label for="p-marca">Marca</label>
+              <input id="p-marca" placeholder="Ex.: EMS, Medley, Neo Química..."></div>
+            <div><label for="p-codigo">Código de barras</label>
+              <input id="p-codigo" placeholder="Ex.: 7891234567890"></div>
+            <div><label for="p-categoria">Categoria</label>
+              <input id="p-categoria" placeholder="Ex.: Medicamentos"></div>
+            <div><label for="p-custo">Preço de custo (R$)</label>
+              <input id="p-custo" type="number" step="0.01" min="0" value="0"></div>
+            <div><label for="p-venda">Preço de venda (R$)</label>
+              <input id="p-venda" type="number" step="0.01" min="0" value="0"></div>
+            <div><label for="p-minimo">Estoque mínimo</label>
+              <input id="p-minimo" type="number" min="0" value="0"></div>
+            <div><label for="p-inicial">Estoque inicial</label>
+              <input id="p-inicial" type="number" min="0" value="0"></div>
+            <button type="submit">Cadastrar produto</button>
+            <p id="msg-produto" class="mensagem"></p>
+          </form>
+        </section>
+
+        <section class="cartao" style="margin-top:20px">
+          <h2>Produtos cadastrados</h2>
+          <button id="btn-estoque-baixo" class="btn-estoque-baixo" type="button">⚠️ Estoque acabando</button>
+          <input id="busca" class="busca" placeholder="🔎 Buscar por nome, marca ou código de barras...">
+          <div id="resumo-selecao" class="resumo-selecao" hidden></div>
+          <div class="tabela-rolagem">
+            <table>
+              <thead><tr>
+                <th><input type="checkbox" id="selecionar-todos" title="Selecionar os produtos da lista"></th>
+                <th>Produto</th><th>Marca</th><th>Código</th><th>Categoria</th><th class="coluna-custo">Custo</th><th>Venda</th><th>Estoque</th><th></th>
+              </tr></thead>
+              <tbody id="lista-produtos"></tbody>
+            </table>
+          </div>
+          <p id="sem-produtos" class="vazio" hidden>Nenhum produto encontrado.</p>
+        </section>
+      </section>
+
+      <section id="tela-fechamento" hidden>
+        <div class="cartao">
+          <h2>🧾 Fechamento de caixa</h2>
+          <p id="fechamento-quem"></p>
+          <label id="fechamento-operador-box" hidden>Fechar o caixa de:
+            <select id="fechamento-operador">
+              <option value="Vanessa">Caixa 1 · Vanessa</option>
+              <option value="Lourdes">Caixa 2 · Lourdes</option>
+            </select>
+          </label>
+          <div class="grade-resumo">
+            <div>💵 Dinheiro<br><strong id="fech-dinheiro">R$ 0,00</strong></div>
+            <div>📱 Pix<br><strong id="fech-pix">R$ 0,00</strong></div>
+            <div>💳 Crédito<br><strong id="fech-credito">R$ 0,00</strong></div>
+            <div>💳 Débito<br><strong id="fech-debito">R$ 0,00</strong></div>
+            <div>🧾 Total do turno<br><strong id="fech-total">R$ 0,00</strong></div>
+          </div>
+          <p>Esperado na gaveta: <strong id="fech-esperado">R$ 0,00</strong></p>
+          <label>Dinheiro contado na gaveta
+            <input type="number" id="fech-contado" min="0" step="0.01" placeholder="0,00">
+          </label>
+          <p id="fech-diferenca"></p>
+          <h3>Valores da máquina</h3>
+          <label>💳 Crédito na máquina
+            <input type="number" id="fech-maq-credito" min="0" step="0.01" placeholder="0,00">
+          </label>
+          <label>💳 Débito na máquina
+            <input type="number" id="fech-maq-debito" min="0" step="0.01" placeholder="0,00">
+          </label>
+          <label>📱 Pix na máquina
+            <input type="number" id="fech-maq-pix" min="0" step="0.01" placeholder="0,00">
+          </label>
+          <p id="fech-diferenca-maquina"></p>
+          <button type="button" id="botao-fechar-caixa" class="botao-principal">Fechar caixa</button>
+        </div>
+        <div class="cartao">
+          <h3>Fechamentos anteriores</h3>
+          <div id="lista-fechamentos"></div>
+        </div>
+      </section>
+
+      <section id="tela-fluxo" hidden>
+        <div class="periodos">
+          <button type="button" data-periodo="hoje" class="selecionado">Hoje</button>
+          <button type="button" data-periodo="7dias">Últimos 7 dias</button>
+          <button type="button" data-periodo="30dias">Últimos 30 dias</button>
+        </div>
+        <div class="resumo">
+          <div class="resumo-cartao entrou"><span>💵 Entrou (vendas)</span><strong id="resumo-entradas">R$ 0,00</strong></div>
+          <div class="resumo-cartao saiu"><span>🧾 Saiu (despesas)</span><strong id="resumo-saidas">R$ 0,00</strong></div>
+          <div class="resumo-cartao sobrou"><span>✅ Sobrou (lucro)</span><strong id="resumo-lucro">R$ 0,00</strong><small>lucro das vendas − despesas</small></div>
+        </div>
+        <div class="grade-caixa">
+          <section class="cartao">
+            <h2>Lançar uma despesa</h2>
+            <form id="form-despesa">
+              <label for="d-descricao">O que foi? *</label>
+              <input id="d-descricao" required placeholder="Ex.: Conta de luz">
+              <label for="d-valor">Valor (R$) *</label>
+              <input id="d-valor" type="number" step="0.01" min="0.01" required placeholder="Ex.: 250,00">
+              <label for="d-categoria">Tipo</label>
+              <input id="d-categoria" placeholder="Ex.: Contas, Fornecedor, Aluguel...">
+              <button type="submit" class="btn-despesa">🧾 Lançar despesa</button>
+              <p id="msg-despesa" class="mensagem"></p>
+            </form>
+          </section>
+          <section class="cartao">
+            <h2>Últimos movimentos</h2>
+            <div id="lista-movimentos"></div>
+            <p id="sem-movimentos" class="vazio" hidden>Nenhum movimento nesse período.</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="tela-relatorios" hidden>
+        <div class="periodos">
+          <button type="button" data-periodo-grafico="7" class="selecionado">Últimos 7 dias</button>
+          <button type="button" data-periodo-grafico="30">Últimos 30 dias</button>
+        </div>
+        <section class="cartao">
+          <h2>Entradas, saídas e lucro por dia</h2>
+          <p class="legenda-grafico">
+            <span class="cor-entrou">■</span> Entrou (vendas)&nbsp;&nbsp;
+            <span class="cor-saiu">■</span> Saiu (despesas)&nbsp;&nbsp;
+            <span class="cor-lucro">■</span> Lucro do dia
+          </p>
+          <div class="grafico-caixa"><canvas id="grafico"></canvas></div>
+          <p id="grafico-vazio" class="vazio" hidden>Ainda não há vendas nem despesas nesse período.</p>
+        </section>
+      </section>
+
+      <footer class="selo-grupo">
+        <img src="imagens/grupo-afl.jpeg" alt="Grupo AFL — Conhecimento, cuidado e inovação">
+        <p>Sistema <strong>Gestão Tech</strong> • Um produto do <strong>Grupo AFL</strong></p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <div id="modal-imprimir" class="modal-caixa" hidden>
+    <div class="modal-caixa-conteudo">
+      <h2>🧾 Venda registrada!</h2>
+      <p id="resumo-venda"></p>
+      <p>Deseja imprimir o cupom da compra?</p>
+      <button id="btn-imprimir-sim" class="btn-finalizar" type="button">🖨️ Sim, imprimir cupom</button>
+      <button id="btn-imprimir-nao" class="btn-secundario" type="button">Não imprimir</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
