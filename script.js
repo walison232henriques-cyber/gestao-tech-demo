@@ -88,12 +88,24 @@ async function entrarNoSistema(usuario) {
 document.getElementById("form-login").addEventListener("submit", async (e) => {
   e.preventDefault();
   mensagem.textContent = "";
+  const cartaoLogin = document.getElementById("tela-login");
+  const botaoEntrar = document.getElementById("btn-entrar");
+  cartaoLogin.classList.remove("entrando");
+  void cartaoLogin.offsetWidth;
+  cartaoLogin.classList.add("entrando");
+  botaoEntrar.classList.add("carregando");
+  botaoEntrar.disabled = true;
+  const pararAnimacao = () => {
+    cartaoLogin.classList.remove("entrando");
+    botaoEntrar.classList.remove("carregando");
+    botaoEntrar.disabled = false;
+  };
   const { data, error } = await supabaseClient.auth.signInWithPassword({
     email: document.getElementById("email").value.trim(),
     password: document.getElementById("senha").value
   });
-  if (error) { mensagem.textContent = "E-mail ou senha incorretos."; return; }
-  entrarNoSistema(data.user);
+  if (error) { pararAnimacao(); mensagem.textContent = "E-mail ou senha incorretos."; return; }
+  setTimeout(() => { pararAnimacao(); entrarNoSistema(data.user); }, 1500);
 });
 document.getElementById("btn-sair").addEventListener("click", async () => {
   await supabaseClient.auth.signOut();
@@ -1267,3 +1279,97 @@ async function excluirFechamento(id) {
   alert("Fechamento excluído. O operador pode fechar de novo.");
   carregarFechamento();
 }
+/* ============ DOCK MAGNÉTICO DO MENU ============
+   Adaptado da referência enviada pelo Walison: ao passar o mouse, o item
+   mais próximo cresce, os vizinhos se afastam e a barra ganha respiro nas
+   pontas, tudo com física de mola. No toque, o menu funciona normalmente. */
+(function dockMagnetico() {
+  const menu = document.querySelector(".menu");
+  if (!menu || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const PAD_X = 18;
+  let itens = [];
+  let mouseX = null;
+  let rafId = null;
+
+  function medir() {
+    const r = menu.getBoundingClientRect();
+    itens = [...menu.querySelectorAll("button[data-tela]:not([hidden])")].map((el) => {
+      const b = el.getBoundingClientRect();
+      return {
+        el,
+        cx: b.left - r.left + b.width / 2,
+        w: b.width,
+        escala: 1,
+        escalaAlvo: 1,
+        desloc: 0,
+        deslocAlvo: 0,
+        velE: 0,
+        velD: 0
+      };
+    });
+  }
+
+  function definirAlvos() {
+    if (!itens.length) return;
+    const primeiroX = itens[0].cx;
+    const ultimoX = itens[itens.length - 1].cx;
+    const alcance = Math.max(1, ultimoX - primeiroX);
+    const razao = mouseX === null ? 0.5 : Math.max(0, Math.min(1, (mouseX - primeiroX) / alcance));
+    let totalExtra = 0;
+
+    itens.forEach((item) => {
+      const distancia = mouseX === null ? Infinity : Math.abs(mouseX - item.cx);
+      const influencia = Math.exp(-(distancia * distancia) / (2 * 72 * 72));
+      item.escalaAlvo = 1 + influencia * 0.22;
+      totalExtra += item.w * (item.escalaAlvo - 1);
+    });
+
+    const respiro = PAD_X + totalExtra * 0.28;
+    menu.style.paddingLeft = respiro.toFixed(2) + "px";
+    menu.style.paddingRight = respiro.toFixed(2) + "px";
+
+    let acumulado = 0;
+    itens.forEach((item) => {
+      const extra = item.w * (item.escalaAlvo - 1);
+      item.deslocAlvo = mouseX === null ? 0 : (acumulado + extra / 2 - totalExtra * razao) * 0.55;
+      acumulado += extra;
+    });
+  }
+
+  function passo() {
+    let movendo = false;
+    itens.forEach((item) => {
+      item.velE = (item.velE + (item.escalaAlvo - item.escala) * 0.18) * 0.72;
+      item.velD = (item.velD + (item.deslocAlvo - item.desloc) * 0.18) * 0.72;
+      item.escala += item.velE;
+      item.desloc += item.velD;
+      if (Math.abs(item.escalaAlvo - item.escala) > 0.001 || Math.abs(item.deslocAlvo - item.desloc) > 0.05) movendo = true;
+      item.el.style.transform =
+        "translate3d(" + item.desloc.toFixed(2) + "px, 0, 0) scale(" + item.escala.toFixed(4) + ")";
+    });
+    rafId = movendo ? requestAnimationFrame(passo) : null;
+  }
+
+  function acordar() {
+    if (!rafId) rafId = requestAnimationFrame(passo);
+  }
+
+  menu.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    if (!itens.length) medir();
+    const r = menu.getBoundingClientRect();
+    mouseX = e.clientX - r.left;
+    definirAlvos();
+    acordar();
+  });
+
+  menu.addEventListener("pointerleave", () => {
+    mouseX = null;
+    definirAlvos();
+    acordar();
+  });
+
+  new ResizeObserver(() => { medir(); definirAlvos(); }).observe(menu);
+  medir();
+})();

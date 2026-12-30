@@ -60,80 +60,161 @@ label {
   padding: 18px 8px;
 }
 
-/* ============ LOGIN GESTÃO TECH ============ */
+/* ============ LOGIN GESTÃO TECH (vidro escuro, brilho azul) ============ */
 body:has(#tela-login:not([hidden])) {
-  background: radial-gradient(circle at top, #0a2a5e 0%, #040b1e 55%, #02060f 100%);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(0,170,255,.35), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(0,120,255,.28), transparent 60%),
+    linear-gradient(135deg, #02060f 0%, #04101f 45%, #020a18 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+body:has(#tela-login:not([hidden]))::before,
+body:has(#tela-login:not([hidden]))::after {
+  content: "";
+  position: fixed;
+  left: -20%;
+  width: 140%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(56,189,248,.8), transparent);
+  transform: rotate(-14deg);
+  animation: linha-brilho 7s ease-in-out infinite alternate;
+}
+body:has(#tela-login:not([hidden]))::before { top: 12%; }
+body:has(#tela-login:not([hidden]))::after { bottom: 14%; animation-delay: -3.5s; }
+@keyframes linha-brilho {
+  from { opacity: .35; transform: rotate(-14deg) translateX(-3%); }
+  to { opacity: 1; transform: rotate(-14deg) translateX(3%); }
 }
 .login-box {
-  max-width: 420px;
+  position: relative;
+  max-width: 460px;
   margin: 48px auto;
-  padding: 30px 30px 24px;
-  border-radius: 20px;
-  background: rgba(8, 20, 48, 0.94);
-  border: 1px solid rgba(0, 209, 255, 0.45);
-  box-shadow: 0 0 35px rgba(0, 150, 255, 0.35);
-  color: #eaf6ff;
+  padding: 34px 32px 26px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(13,38,66,.72), rgba(4,18,36,.8));
+  border: 1px solid rgba(125,211,252,.45);
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(186,230,253,.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #e8f4ff;
+  animation: login-surgir .65s ease both;
+}
+.login-box::before,
+.login-box::after {
+  content: "";
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(56,189,248,.6), rgba(14,116,233,.25));
+  border: 1px solid rgba(125,211,252,.65);
+  animation: canto-pulsar 3.2s ease-in-out infinite alternate;
+}
+.login-box::before {
+  top: -1px; left: -1px;
+  border-radius: 22px 4px 22px 4px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.login-box::after {
+  bottom: -1px; right: -1px;
+  border-radius: 4px 22px 4px 22px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  animation-delay: -1.6s;
+}
+@keyframes login-surgir {
+  from { opacity: 0; transform: translateY(22px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes canto-pulsar {
+  from { opacity: .45; filter: brightness(1); }
+  to { opacity: 1; filter: brightness(1.5); }
 }
 .logo-login-gestao {
   width: 100%;
-  max-width: 320px;
-  border-radius: 14px;
+  max-width: 300px;
+  border-radius: 16px;
   display: block;
-  margin: 0 auto 10px;
+  margin: 0 auto 12px;
+  border: 1px solid rgba(125,211,252,.5);
+  box-shadow: 0 0 28px rgba(56,189,248,.45);
+  animation: logo-flutuar 4.5s ease-in-out infinite;
+}
+@keyframes logo-flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 .titulo-gestao {
   color: #ffffff;
   text-align: center;
   letter-spacing: 2px;
   margin: 4px 0;
-  text-shadow: 0 0 14px rgba(0, 209, 255, 0.8);
+  text-shadow: 0 0 14px rgba(56,189,248,.8);
 }
 .subtitulo-gestao {
-  color: #7fd8ff;
+  color: #9fc6e8;
   text-align: center;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   font-size: 0.95rem;
 }
 .login-box label {
-  color: #cfeaff;
+  color: #c7e3f7;
+  display: block;
+  margin-top: 14px;
 }
 .login-box input {
-  background: #0a1c3f;
-  border: 1px solid rgba(0, 209, 255, 0.5);
-  color: #ffffff;
+  background: rgba(8,30,54,.65);
+  border: 1px solid rgba(125,211,252,.35);
+  color: #e8f4ff;
+  border-radius: 12px;
+  padding: 13px 15px;
 }
+.login-box input::placeholder { color: #7fa8c9; }
 .login-box input:focus {
-  border-color: #00d1ff;
-  box-shadow: 0 0 12px rgba(0, 209, 255, 0.55);
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56,189,248,.25), 0 0 16px rgba(56,189,248,.35);
 }
 #btn-entrar {
   width: 100%;
-  padding: 13px;
+  padding: 15px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(90deg, #0077ff, #00d1ff);
-  color: #ffffff;
+  background: linear-gradient(90deg, #38bdf8, #22d3ee);
+  color: #03263f;
   font-size: 1.05rem;
-  font-weight: bold;
-  box-shadow: 0 0 18px rgba(0, 160, 255, 0.55);
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(56,189,248,.4);
+  transition: transform .15s ease, box-shadow .15s ease;
 }
+#btn-entrar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(56,189,248,.6);
+}
+#btn-entrar:active:not(:disabled) { transform: scale(.99); }
+.login-box .mensagem { color: #fda4af; text-align: center; }
+.login-box .mensagem.ok { color: #4ade80; }
 .login-afl {
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(160, 110, 255, 0.4);
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(125,211,252,.25);
   text-align: center;
-  color: #d9ccff;
+  color: #9fc6e8;
   font-size: 0.9rem;
 }
 .login-afl img {
-  width: 74px;
-  height: 74px;
+  width: 68px;
+  height: 68px;
   object-fit: cover;
   border-radius: 50%;
-  box-shadow: 0 0 16px rgba(150, 90, 255, 0.65);
+  border: 1px solid rgba(125,211,252,.5);
+  box-shadow: 0 0 18px rgba(56,189,248,.4);
 }
-.login-afl p {
-  margin: 8px 0 0;
+.login-afl p { margin: 8px 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .login-box, .login-box::before, .login-box::after, .logo-login-gestao,
+  body:has(#tela-login:not([hidden]))::before,
+  body:has(#tela-login:not([hidden]))::after { animation: none; }
 }
 
 /* ============ TOPO ============ */
@@ -182,46 +263,90 @@ body:has(#tela-login:not([hidden])) {
   font-weight: bold;
 }
 
-/* ============ MENU ============ */
+/* ============ MENU / DOCK MAGNÉTICO ============ */
+/* Adaptado da referência: barra flutuante, itens que crescem e se afastam
+   conforme o mouse se aproxima, com física de mola no script.js.
+   As cores são as da Gestão Tech: azul-marinho e ciano. */
 .menu {
-  background: #ffffff;
+  position: sticky;
+  top: 10px;
+  z-index: 50;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 14px auto 4px;
+  background: rgba(4, 18, 46, 0.96);
+  backdrop-filter: blur(18px) saturate(150%);
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 0 12px;
-  box-shadow: 0 2px 10px rgba(11, 30, 91, 0.08);
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 9px 18px;
+  border: 1px solid rgba(0, 220, 255, 0.4);
+  border-radius: 20px;
+  box-shadow: 0 22px 42px -16px rgba(0, 140, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
 }
+.menu::-webkit-scrollbar { display: none; }
 .menu button {
+  position: relative;
   background: transparent;
   border: none;
-  padding: 14px 18px;
-  font-size: 1rem;
+  padding: 9px 13px 12px;
+  font-size: 0.98rem;
   font-weight: bold;
-  color: #04122e;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  border-radius: 12px;
+  transform-origin: 50% 100%;
+  will-change: transform;
 }
-.menu button:hover {
-  transform: none;
+.menu button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #00dcff;
+  opacity: 0;
+  transform: translateX(-50%) scale(0);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1.4, 0.36, 1);
 }
 .menu .rotulo {
-  padding: 7px 14px;
-  border: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 3px;
+  border: none;
   border-radius: 999px;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: color 0.18s ease;
 }
-.menu button:hover .rotulo {
-  border-color: #008cff;
-  color: #008cff;
+.menu button:hover .rotulo,
+.menu button:focus-visible .rotulo {
+  color: #ffffff;
+}
+.menu button:focus-visible {
+  outline: 2px solid #00dcff;
+  outline-offset: 2px;
 }
 .menu button.ativo {
-  background: #008cff;
+  background: linear-gradient(90deg, #0077ff, #00b7ff);
   color: #ffffff;
-  border-radius: 0 0 16px 16px;
-  box-shadow: 0 8px 18px rgba(217, 4, 41, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 160, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .menu button.ativo .rotulo {
-  border-color: transparent;
   color: #ffffff;
+}
+.menu button.ativo::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu button { will-change: auto; }
+  .menu button::after { transition: none; }
 }
 
 /* ============ CONTEÚDO / CARTÕES ============ */
@@ -732,12 +857,14 @@ tr.selecionada {
   }
   .menu {
     justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    margin: 10px 8px 2px;
+    max-width: calc(100% - 16px);
+    padding: 7px 10px;
   }
   .menu button {
     white-space: nowrap;
-    padding: 12px 8px;
+    padding: 8px 9px 11px;
+    font-size: 0.92rem;
   }
   .login-box {
     margin: 22px 14px;
@@ -817,3 +944,107 @@ body.perfil-caixa .coluna-custo {
 #tela-fechamento input{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:16px;margin-top:6px}
 .sub-pagamentos { margin-top: 8px; }
 .sub-pagamentos[hidden] { display: none; }
+
+/* Transição igual ao vídeo: conteúdo some, cantos se juntam no centro com anel de luz, depois reabrem */
+.login-box .conteudo-login { transition: opacity .35s ease, transform .35s ease; }
+.login-box.entrando .conteudo-login { opacity: 0; transform: scale(.96); pointer-events: none; }
+.login-box .anel-login {
+  position: absolute; left: 50%; top: 50%; width: 190px; height: 190px;
+  margin: -95px 0 0 -95px; border-radius: 50%;
+  border: 2px solid rgba(125,211,252,.0);
+  box-shadow: 0 0 0 rgba(56,189,248,0);
+  opacity: 0; pointer-events: none;
+}
+.login-box .anel-login::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 84px; height: 84px;
+  margin: -42px 0 0 -42px; border-radius: 20px;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  box-shadow: 0 0 34px rgba(56,189,248,.85);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.login-box.entrando .anel-login { animation: anel-juntar 1.5s ease both; }
+@keyframes anel-juntar {
+  0% { opacity: 0; transform: scale(.55); border-color: rgba(125,211,252,0); box-shadow: 0 0 0 rgba(56,189,248,0); }
+  30% { opacity: 1; transform: scale(1); border-color: rgba(125,211,252,.85); box-shadow: 0 0 44px rgba(56,189,248,.55), inset 0 0 34px rgba(56,189,248,.35); }
+  70% { opacity: 1; transform: scale(1.04); border-color: rgba(125,211,252,.85); }
+  100% { opacity: 0; transform: scale(1.22); border-color: rgba(125,211,252,0); box-shadow: 0 0 0 rgba(56,189,248,0); }
+}
+.login-box::before, .login-box::after { transition: all .55s cubic-bezier(.3,.8,.3,1); }
+.login-box.entrando::before {
+  top: calc(50% - 42px); left: calc(50% - 42px);
+  width: 84px; height: 84px; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(56,189,248,.95), rgba(14,165,233,.75));
+  box-shadow: 0 0 34px rgba(56,189,248,.85);
+}
+.login-box.entrando::after {
+  bottom: calc(50% - 42px); right: calc(50% - 42px);
+  width: 84px; height: 84px; border-radius: 20px;
+  background: linear-gradient(315deg, rgba(56,189,248,.95), rgba(14,165,233,.75));
+  box-shadow: 0 0 34px rgba(56,189,248,.85);
+}
+#btn-entrar.carregando {
+  background: linear-gradient(90deg, #38bdf8, #22d3ee, #38bdf8);
+  background-size: 200% 100%;
+  animation: btn-brilho 1s linear infinite;
+}
+@keyframes btn-brilho { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .login-box.entrando .anel-login, #btn-entrar.carregando { animation: none; }
+  .login-box::before, .login-box::after, .login-box .conteudo-login { transition: none; }
+}
+
+/* Login cabendo na tela sem rolar */
+body:has(#tela-login:not([hidden])) {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.login-box {
+  margin: 0 auto;
+  width: 100%;
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  padding: 22px 28px 18px;
+}
+.logo-login-gestao { max-width: 190px; margin-bottom: 6px; }
+.titulo-gestao { font-size: 1.45rem; margin: 2px 0; }
+.subtitulo-gestao { margin-bottom: 10px; font-size: .9rem; }
+.login-box label { margin-top: 10px; }
+.login-box input { padding: 11px 14px; margin: 4px 0 4px; }
+#btn-entrar { padding: 13px; margin-top: 12px; }
+.login-afl { margin-top: 16px; padding-top: 12px; }
+.login-afl img { width: 52px; height: 52px; }
+@media (max-height: 700px) {
+  .logo-login-gestao { max-width: 130px; }
+  .login-box { padding: 16px 22px 14px; }
+  .titulo-gestao { font-size: 1.2rem; }
+  .login-afl img { width: 42px; height: 42px; }
+}
+
+/* Logo do login flutuando com brilho, igual à tela de login da API */
+.logo-login-gestao {
+  animation: logo-flutuar 4.5s ease-in-out infinite, logo-brilho 3.2s ease-in-out infinite alternate;
+}
+@keyframes logo-brilho {
+  from { box-shadow: 0 0 18px rgba(56,189,248,.35); filter: brightness(1); }
+  to { box-shadow: 0 0 40px rgba(56,189,248,.75); filter: brightness(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-login-gestao { animation: none; }
+}
+
+/* Login sem barras de rolagem */
+.login-box {
+  max-height: none;
+  overflow: visible;
+  scrollbar-width: none;
+}
+.login-box::-webkit-scrollbar { display: none; }
+body:has(#tela-login:not([hidden])) { overflow: hidden; }
+
+
+/* Ícones vetoriais (Lucide) */
+.icone { width: 1.15em; height: 1.15em; vertical-align: -0.22em; margin-right: .35em; }
+.menu .icone { width: 1.25em; height: 1.25em; }
